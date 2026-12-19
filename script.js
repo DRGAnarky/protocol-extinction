@@ -1,35 +1,55 @@
-const $ = (s, root = document) => root.querySelector(s);
-const $$ = (s, root = document) => [...root.querySelectorAll(s)];
-$('#year').textContent = new Date().getFullYear();
+const $ = (selector, root = document) => root.querySelector(selector);
+const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
+
+const year = $('#year');
+if (year) year.textContent = new Date().getFullYear();
+
 const sidebar = $('#sidebar');
-$('#mobileMenu').addEventListener('click', () => sidebar.classList.toggle('open'));
+const mobileMenu = $('#mobileMenu');
+if (mobileMenu && sidebar) {
+  mobileMenu.addEventListener('click', () => sidebar.classList.toggle('open'));
+}
+
 const navLinks = $$('.side-nav a');
 function setActive(link) {
-  navLinks.forEach(a => a.classList.toggle('active', a === link));
-  const target = link.getAttribute('href').slice(1);
-  const heading = link.textContent.trim().toUpperCase();
-  $('#pageName').textContent = heading;
-  sidebar.classList.remove('open');
+  navLinks.forEach(item => item.classList.toggle('active', item === link));
+  const pageName = $('#pageName');
+  if (pageName) pageName.textContent = link.textContent.trim().toUpperCase();
+  sidebar?.classList.remove('open');
 }
 navLinks.forEach(link => link.addEventListener('click', () => setActive(link)));
+
 const sections = $$('.page-section');
-if ('IntersectionObserver' in window) {
+if ('IntersectionObserver' in window && sections.length) {
   const observer = new IntersectionObserver(entries => {
-    const visible = entries.filter(e => e.isIntersecting).sort((a,b) => b.intersectionRatio-a.intersectionRatio)[0];
+    const visible = entries.filter(entry => entry.isIntersecting)
+      .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
     if (!visible) return;
-    const active = navLinks.find(a => a.getAttribute('href') === `#${visible.target.id}`);
-    if (active) { navLinks.forEach(a => a.classList.toggle('active', a === active)); $('#pageName').textContent = active.textContent.trim().toUpperCase(); }
-  }, {rootMargin:'-18% 0px -65% 0px',threshold:[0,.1,.3]});
+    const active = navLinks.find(link => link.getAttribute('href') === `#${visible.target.id}`);
+    if (active) {
+      navLinks.forEach(link => link.classList.toggle('active', link === active));
+      const pageName = $('#pageName');
+      if (pageName) pageName.textContent = active.textContent.trim().toUpperCase();
+    }
+  }, { rootMargin: '-18% 0px -65% 0px', threshold: [0, .1, .3] });
   sections.forEach(section => observer.observe(section));
 }
+
 let toastTimer;
 function toast(message) {
-  const el = $('#toast'); el.textContent = message; el.classList.add('show');
-  clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove('show'), 2800);
+  const element = $('#toast');
+  if (!element) return;
+  element.textContent = message;
+  element.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => element.classList.remove('show'), 2600);
 }
-$('#refreshButton').addEventListener('click', () => toast('The website layout is ready. Live IslePilot data will appear after the secure API connection is configured.'));
+
+const refresh = $('#refreshButton');
+if (refresh) refresh.addEventListener('click', () => toast('This is the visual-only preview. Live connections will be added later.'));
+
 $$('a[href^="#"]').forEach(link => link.addEventListener('click', () => {
-  const id = link.getAttribute('href').slice(1);
-  const nav = navLinks.find(a => a.getAttribute('href') === `#${id}`);
-  if (nav) setActive(nav);
+  const targetId = link.getAttribute('href').slice(1);
+  const navLink = navLinks.find(item => item.getAttribute('href') === `#${targetId}`);
+  if (navLink) setActive(navLink);
 }));
