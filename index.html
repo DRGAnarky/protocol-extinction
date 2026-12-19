@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#050a09">
+  <meta name="description" content="Protocol Extinction — The Isle: Evrima community dashboard.">
+  <title>Protocol Extinction | Command Center</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="#overview"><span class="brand-mark">P<span>✦</span></span><span>PROTOCOL <b>EXTINCTION</b><small>EVRIMA COMMAND</small></span></a>
+    <div class="bot-card">
+      <div class="bot-avatar">P</div><div><strong>PROTOCOL BOT</strong><small><i class="dot"></i> ONLINE</small></div>
+      <span class="discord-mark">◉</span>
+      <p>Connected to Discord<br><b>Protocol Extinction</b> <i class="dot"></i></p>
+    </div>
+    <nav class="side-nav" aria-label="Main navigation">
+      <a class="active" href="#overview" data-section="overview"><span>⌂</span> Dashboard</a>
+      <a href="#servers" data-section="servers"><span>▤</span> Servers</a>
+      <a href="#automations" data-section="automations"><span>◉</span> Automations</a>
+      <a href="#commands" data-section="commands"><span>›_</span> Commands</a>
+      <a href="#players" data-section="players"><span>♙</span> Players</a>
+      <a href="#tribes" data-section="tribes"><span>♧</span> Clans & Groups</a>
+      <a href="#tracker" data-section="tracker"><span>⌁</span> Dino Tracker</a>
+      <a href="#wipes" data-section="wipes"><span>◷</span> Wipe Management</a>
+      <a href="#alerts" data-section="alerts"><span>♧</span> Alerts & Logs</a>
+      <a href="#analytics" data-section="analytics"><span>▥</span> Analytics</a>
+      <a href="#integrations" data-section="integrations"><span>⌘</span> Integrations</a>
+      <a href="#settings" data-section="settings"><span>⚙</span> Settings</a>
+    </nav>
+    <div class="premium-card"><div class="premium-gem">◇</div><strong>PROTOCOL PLUS</strong><p>Unlock advanced tools, deeper stats, and server automations.</p><a href="#settings">EXPLORE FEATURES</a></div>
+    <div class="sidebar-foot"><div class="mini-mark">P</div><div><strong>PROTOCOL EXTINCTION</strong><small>EVRIMA COMMUNITY SERVER</small></div></div>
+  </aside>
+
+  <main class="main-area">
+    <header class="topbar">
+      <button class="mobile-menu" id="mobileMenu" aria-label="Open navigation">☰</button>
+      <div class="crumb">COMMAND CENTER <span>/</span> <b id="pageName">DASHBOARD</b></div>
+      <div class="top-actions"><button class="icon-btn" aria-label="Notifications" id="notificationButton">♧<em>3</em></button><button class="icon-btn" aria-label="Help">?</button><div class="profile"><span class="profile-symbol">P</span><span><b>Protocol Official</b><small>Server Admin</small></span><span>⌄</span></div></div>
+    </header>
+
+    <div class="content">
+      <div class="page-heading"><div><p class="eyebrow"><i class="dot"></i> THE ISLE: EVRIMA / SERVER NETWORK</p><h1>CLUSTER <em>OVERVIEW</em></h1><p class="subheading"><span class="dot"></span> 1 / 1 SERVER ONLINE <span class="muted">·</span> Welcome back, administrator.</p></div><button class="outline-btn" id="refreshButton">↻ <span>REFRESH OVERVIEW</span></button></div>
+
+      <section class="top-grid" id="overview">
+        <div class="panel server-panel" id="servers">
+          <div class="panel-heading"><div><h2>SERVER OVERVIEW</h2><small>YOUR EVRIMA WORLD AT A GLANCE</small></div><div class="metrics"><div><small>PLAYERS ONLINE</small><b>-- / --</b></div><div><small>PEAK TODAY</small><b>--</b></div><div><small>UPTIME</small><b>--</b></div><div><small>REGION</small><b>EVRIMA</b></div></div></div>
+          <div class="server-cards">
+            <article class="server-card featured"><div class="server-art island"><span class="server-tag">PRIMARY WORLD</span></div><div class="server-info"><h3>PROTOCOL EXTINCTION</h3><p>THE ISLE: EVRIMA <span>·</span> SURVIVAL</p><div class="server-count"><b>-- / --</b><span>PLAYERS</span></div><div class="server-status"><i class="dot"></i> STATUS AWAITING LIVE CONNECTION</div></div><div class="server-bottom"><span>SERVER STATUS</span><b>NOT CONNECTED</b></div></article>
+            <article class="server-card add-card"><div class="plus">＋</div><h3>ADD SERVER</h3><p>Connect another Evrima world to your command center.</p><button class="outline-btn small" data-toast="Server connection setup will be added with your host details.">CONNECT SERVER</button></article>
+          </div>
+          <div class="panel-note"><span class="signal"></span> Live server data will appear here after the server/API connection is configured.</div>
+        </div>
+        <aside class="panel wipe-panel" id="wipes">
+          <div class="panel-heading"><div><h2>WIPE MANAGEMENT</h2><small>SERVER SCHEDULE</small></div><button class="tiny-btn" data-toast="Wipe calendar is a planned feature.">VIEW CALENDAR ↗</button></div>
+          <div class="wipe-label">NEXT SCHEDULED WIPE</div><div class="wipe-time" id="wipeCountdown">NOT SET</div><p class="wipe-date">Add your next wipe date in server settings.</p>
+          <div class="events-title">UPCOMING EVENTS <button class="text-btn" data-toast="Event management will be configurable here.">MANAGE</button></div>
+          <div class="event-list"><div class="event"><span class="event-icon gold">✧</span><span><b>Community event</b><small>Schedule not configured</small></span></div><div class="event"><span class="event-icon green">♧</span><span><b>Growth / nesting event</b><small>Schedule not configured</small></span></div><div class="event"><span class="event-icon blue">◷</span><span><b>Server maintenance</b><small>When announced</small></span></div></div>
+          <button class="wide-btn" data-toast="Add event scheduling when you are ready to configure it.">+ CREATE EVENT</button>
+        </aside>
+      </section>
+
+      <section class="middle-grid">
+        <article class="panel search-panel" id="players"><div class="panel-heading"><div><h2>PLAYER & CLAN SEARCH</h2><small>FIND SURVIVORS IN YOUR COMMUNITY</small></div><span class="panel-icon">⌕</span></div><div class="search-row"><input id="playerSearch" type="search" placeholder="Search players or clans..." aria-label="Search players or clans"><div class="tabs"><button class="tab active" data-filter="players">PLAYERS</button><button class="tab" data-filter="clans">CLANS</button></div></div><div class="data-list" id="searchResults"><div class="empty-row">Player records will appear when connected.</div></div><button class="wide-btn" data-section-link="players">VIEW PLAYER DIRECTORY <span>›</span></button></article>
+        <article class="panel logs-panel" id="tribes"><div class="panel-heading"><div><h2>COMMUNITY ACTIVITY</h2><small>RECENT SERVER LOGS</small></div><select aria-label="Activity filter"><option>ALL ACTIVITY</option><option>PLAYER EVENTS</option><option>CLAN EVENTS</option><option>SERVER EVENTS</option></select></div><div class="log-list"><div class="log-row"><span class="log-symbol green">＋</span><span><b>Community activity feed</b><small>Player joins, deaths, and group activity</small></span><time>—</time></div><div class="log-row"><span class="log-symbol red">⚔</span><span><b>Combat & moderation logs</b><small>Important events recorded by the server</small></span><time>—</time></div><div class="log-row"><span class="log-symbol gold">◇</span><span><b>Clan activity</b><small>Group creation and membership changes</small></span><time>—</time></div><div class="log-row"><span class="log-symbol blue">↻</span><span><b>Server activity</b><small>Restarts, saves, and connection events</small></span><time>—</time></div></div><button class="wide-btn" data-toast="Full activity logs require a connected data source.">VIEW FULL LOGS <span>›</span></button></article>
+        <article class="panel tracker-panel" id="tracker"><div class="panel-heading"><div><h2>DINO TRACKER</h2><small>RECENT PLAYER SIGHTINGS</small></div><span class="crosshair">⌖</span></div><div class="dino-art"><div class="dino-glow"></div><div class="dino-silhouette">🦖</div><span>TRACKING OFFLINE</span></div><div class="tracker-subhead">RECENT TRACKS <small>LIVE FEED</small></div><div class="track-list"><div><span>◈</span> Species tracking <small>—</small></div><div><span>◈</span> Player locations <small>—</small></div><div><span>◈</span> Last known activity <small>—</small></div></div><button class="wide-btn" data-toast="Dino tracking will need a supported server data integration.">OPEN TRACKER <span>›</span></button></article>
+      </section>
+
+      <section class="bottom-grid">
+        <article class="panel chart-panel" id="analytics"><div class="panel-heading"><div><h2>SERVER POPULATION</h2><small>LIVE PLAYER ACTIVITY</small></div><select aria-label="Chart time range"><option>24 HOURS</option><option>7 DAYS</option><option>30 DAYS</option></select></div><div class="chart-wrap"><div class="chart-y"><span>--</span><span>--</span><span>--</span><span>--</span></div><div class="chart-area"><svg viewBox="0 0 800 170" preserveAspectRatio="none" role="img" aria-label="No population data available"><defs><linearGradient id="areaFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#65f59b" stop-opacity=".24"/><stop offset="1" stop-color="#65f59b" stop-opacity="0"/></linearGradient></defs><path d="M0 145 L800 145" stroke="#20342b" stroke-width="1" stroke-dasharray="4 6"/><path d="M0 95 L800 95" stroke="#20342b" stroke-width="1" stroke-dasharray="4 6"/><path d="M0 45 L800 45" stroke="#20342b" stroke-width="1" stroke-dasharray="4 6"/><path d="M0 160 L800 160" stroke="#20342b" stroke-width="1"/><path d="M0 160 L800 160 Z" fill="url(#areaFill)"/><text x="400" y="88" text-anchor="middle" fill="#789084" font-size="13">WAITING FOR POPULATION DATA</text></svg><div class="chart-x"><span>12 AM</span><span>6 AM</span><span>12 PM</span><span>6 PM</span><span>12 AM</span></div></div></div></article>
+        <article class="panel distribution-panel"><div class="panel-heading"><div><h2>SERVER STATUS</h2><small>NETWORK HEALTH</small></div><span class="live-pill">● AWAITING DATA</span></div><div class="status-row"><span class="status-orb">P</span><b>Protocol Extinction</b><span class="status-line"></span><small>—</small></div><div class="status-legend"><span><i class="dot"></i> Online</span><span><i class="dot gray"></i> Offline / Unknown</span></div><div class="network-summary"><span>SERVER CONNECTION</span><b>NOT CONFIGURED</b></div></article>
+        <aside class="right-stack">
+          <article class="panel quick-panel" id="commands"><div class="panel-heading"><div><h2>QUICK ACTIONS</h2><small>ADMIN SHORTCUTS</small></div></div><div class="quick-grid"><button data-toast="Connect a server before using server controls."><span>◉</span>SERVER<br>STATUS</button><button data-toast="Announcement composer will be connected to Discord."><span>♢</span>SEND<br>ANNOUNCEMENT</button><button data-toast="Event scheduling is not configured yet."><span>◷</span>START<br>EVENT</button><button data-toast="Player tools require a connected player database."><span>♙</span>PLAYER<br>TOOLS</button><button data-toast="Server restart requires a secure host integration."><span>↻</span>RESTART<br>SERVER</button><button data-toast="Save status requires a connected server."><span>▤</span>SAVE<br>WORLD</button><button data-toast="Reward tools can be added with your rules."><span>◇</span>GIVE<br>REWARD</button><button data-toast="Moderation actions require admin API access."><span>⚑</span>MODERATION</button></div><button class="wide-btn" data-toast="More admin actions can be added to this panel.">VIEW ALL ACTIONS <span>›</span></button></article>
+          <article class="panel alerts-panel" id="alerts"><div class="panel-heading"><div><h2>RECENT ALERTS</h2><small>SERVER NOTIFICATIONS</small></div><button class="tiny-btn" data-toast="No live alerts yet.">VIEW ALL ↗</button></div><div class="alert-row"><span class="alert-icon gold">!</span><span><b>Server connection pending</b><small>Connect your Evrima server to begin</small></span></div><div class="alert-row"><span class="alert-icon green">✓</span><span><b>Dashboard interface ready</b><small>Local preview mode</small></span></div><div class="alert-row"><span class="alert-icon blue">i</span><span><b>Live features not connected</b><small>API setup required</small></span></div></article>
+        </aside>
+      </section>
+      <footer class="footer"><span>© <span id="year"></span> PROTOCOL EXTINCTION</span><span>THE ISLE: EVRIMA COMMUNITY COMMAND CENTER</span><span class="footer-state"><i class="dot"></i> LOCAL PREVIEW</span></footer>
+    </div>
+  </main>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="script.js"></script>
+</body>
+</html>
