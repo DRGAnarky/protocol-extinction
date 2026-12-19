@@ -1,33 +1,35 @@
-const $ = (s, root=document) => root.querySelector(s);
-const $$ = (s, root=document) => [...root.querySelectorAll(s)];
+const $ = (s, root = document) => root.querySelector(s);
+const $$ = (s, root = document) => [...root.querySelectorAll(s)];
 $('#year').textContent = new Date().getFullYear();
 const sidebar = $('#sidebar');
 $('#mobileMenu').addEventListener('click', () => sidebar.classList.toggle('open'));
-$$('.side-nav a').forEach(link => link.addEventListener('click', () => {
-  $$('.side-nav a').forEach(a => a.classList.remove('active'));
-  link.classList.add('active');
-  $('#pageName').textContent = link.textContent.trim().toUpperCase();
+const navLinks = $$('.side-nav a');
+function setActive(link) {
+  navLinks.forEach(a => a.classList.toggle('active', a === link));
+  const target = link.getAttribute('href').slice(1);
+  const heading = link.textContent.trim().toUpperCase();
+  $('#pageName').textContent = heading;
   sidebar.classList.remove('open');
-}));
+}
+navLinks.forEach(link => link.addEventListener('click', () => setActive(link)));
+const sections = $$('.page-section');
+if ('IntersectionObserver' in window) {
+  const observer = new IntersectionObserver(entries => {
+    const visible = entries.filter(e => e.isIntersecting).sort((a,b) => b.intersectionRatio-a.intersectionRatio)[0];
+    if (!visible) return;
+    const active = navLinks.find(a => a.getAttribute('href') === `#${visible.target.id}`);
+    if (active) { navLinks.forEach(a => a.classList.toggle('active', a === active)); $('#pageName').textContent = active.textContent.trim().toUpperCase(); }
+  }, {rootMargin:'-18% 0px -65% 0px',threshold:[0,.1,.3]});
+  sections.forEach(section => observer.observe(section));
+}
 let toastTimer;
 function toast(message) {
-  const el = $('#toast');
-  el.textContent = message;
-  el.classList.add('show');
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => el.classList.remove('show'), 2800);
+  const el = $('#toast'); el.textContent = message; el.classList.add('show');
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove('show'), 2800);
 }
-$$('[data-toast]').forEach(button => button.addEventListener('click', () => toast(button.dataset.toast)));
-$('#refreshButton').addEventListener('click', () => toast('Preview refreshed. Live server data is not connected yet.'));
-$('#notificationButton').addEventListener('click', () => toast('You have 3 setup notifications in this preview.'));
-$$('.tab').forEach(tab => tab.addEventListener('click', () => {
-  $$('.tab').forEach(t => t.classList.toggle('active', t === tab));
-  const type = tab.dataset.filter;
-  $('#playerSearch').placeholder = type === 'players' ? 'Search players...' : 'Search clans...';
-  $('#searchResults').innerHTML = `<div class="empty-row">${type === 'players' ? 'Player records' : 'Clan records'} will appear when connected.</div>`;
+$('#refreshButton').addEventListener('click', () => toast('The website layout is ready. Live IslePilot data will appear after the secure API connection is configured.'));
+$$('a[href^="#"]').forEach(link => link.addEventListener('click', () => {
+  const id = link.getAttribute('href').slice(1);
+  const nav = navLinks.find(a => a.getAttribute('href') === `#${id}`);
+  if (nav) setActive(nav);
 }));
-$('#playerSearch').addEventListener('input', e => {
-  if (e.target.value.trim()) $('#searchResults').innerHTML = '<div class="empty-row">No records available in offline preview mode.</div>';
-  else $('#searchResults').innerHTML = '<div class="empty-row">Player records will appear when connected.</div>';
-});
-$$('[data-section-link]').forEach(button => button.addEventListener('click', () => toast('The player directory will be enabled when player data is connected.')));

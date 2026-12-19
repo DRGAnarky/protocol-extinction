@@ -1,18 +1,14 @@
-# Protocol Extinction — Evrima Command Center
+# Protocol Extinction — IslePilot Player Hub
 
-This is a responsive dashboard-style redesign based on the reference screenshot you supplied. It replaces the previous public-facing landing page with a left-navigation admin dashboard.
-
-## Preview
-Open `index.html` in a modern browser. Google Fonts and the forest background image require an internet connection.
+This update keeps the existing dark green Protocol Extinction dashboard style and reorganizes the site around features documented in the IslePilot API information supplied by the owner.
 
 ## Files
-- `index.html` — dashboard layout and panels
-- `styles.css` — dark green HUD-inspired responsive styling
-- `script.js` — mobile navigation, demo search tabs, and preview notifications
+- `index.html` — updated player hub and feature sections
+- `styles.css` — existing dashboard styling plus responsive player-hub styles
+- `script.js` — navigation, mobile menu, active section tracking and refresh notice
 
-## Important: preview vs. live functionality
-The interface is currently a front-end preview. Player counts, server status, uptime, wipe countdowns, activity logs, population charts, tracking, and admin actions are intentionally shown as unconnected rather than fabricated live data.
+## Included feature areas
+Player account/profile, garage, dinosaur shop, skin shop and skin garage, wallet, clans and territories, Battle Pass, quests, events, giveaways, cases, marketplace, trades, teleports, killfeed, population, animal information, leaderboards, rules and player tickets.
 
-To make these features real, the next stage is to connect your server host / IslePilot (if supported) through a secure backend. API keys must stay on the server and must never be placed in browser JavaScript. Discord sign-in and admin permissions should also be validated server-side.
-
-The server name and community branding are set to Protocol Extinction. The reference screenshot's ARK-specific labels have been adapted for The Isle: Evrima.
+## Important
+This is a front-end layout update. It does not yet fetch live IslePilot data or perform account actions. The API connection must be implemented through a secure server-side endpoint; never put an IslePilot API key in `script.js`, HTML, or a public GitHub repository. Some individual features may require the relevant IslePilot plan feature and API scopes. Player sign-in and authorization also need to be configured securely before account-specific information or write actions are enabled.
